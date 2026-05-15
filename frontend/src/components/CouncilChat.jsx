@@ -40,7 +40,7 @@ const VoiceCard = ({ voiceKey, reply, loading }) => {
   );
 };
 
-export const CouncilChat = ({ agentId, agentName, agentRole, inline = false }) => {
+export const CouncilChat = ({ agentId, agentName, agentRole, inline = false, scope = "global" }) => {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [latest, setLatest] = useState(null);
@@ -58,7 +58,7 @@ export const CouncilChat = ({ agentId, agentName, agentRole, inline = false }) =
   };
 
   return (
-    <div data-testid="council-chat-panel">
+    <div data-testid={`council-chat-panel-${scope}`}>
       <div className="flex items-center gap-2 mb-3">
         <Users className="w-4 h-4 text-nexus-green" />
         <div className="eyebrow">Council of four</div>
@@ -69,7 +69,7 @@ export const CouncilChat = ({ agentId, agentName, agentRole, inline = false }) =
         <label className="eyebrow block mb-2">Pose the decision</label>
         <div className="flex flex-col md:flex-row gap-2">
           <textarea
-            data-testid="council-question-input"
+            data-testid={`council-question-input-${scope}`}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             rows={inline ? 2 : 3}
@@ -79,7 +79,7 @@ export const CouncilChat = ({ agentId, agentName, agentRole, inline = false }) =
             className="input-dark flex-1 px-3 py-2 text-sm"
           />
           <button
-            data-testid="council-send-btn"
+            data-testid={`council-send-btn-${scope}`}
             onClick={submit}
             disabled={loading}
             className="cta-primary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm self-start md:self-stretch md:w-44 disabled:opacity-60"

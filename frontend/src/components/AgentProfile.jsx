@@ -193,7 +193,7 @@ export const AgentProfile = ({ agent, onClose, onUpdated }) => {
               </div>
 
               <div className="border-t border-[#1F242E] pt-6">
-                <CouncilChat agentId={local.id} agentName={local.name} agentRole={local.role} />
+                <CouncilChat agentId={local.id} agentName={local.name} agentRole={local.role} scope="profile" />
               </div>
             </div>
           </div>
