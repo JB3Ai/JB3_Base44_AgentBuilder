@@ -1,0 +1,103 @@
+{
+  "project_name": "JB³Ai Nexus Command Centre",
+  "app_type": "hybrid_fullstack",
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Archetype 5 (Premium/Executive)",
+  "design_philosophy": "Premium executive command dashboard. Clean, structured, non-gimmicky. No sci-fi clutter, no cartoon style. High-contrast analytics UI with a deep charcoal foundation, layered slate surfaces, and highly restrained, luminous green accents for status indicators.",
+  "colors": {
+    "background": "#0B0C10",
+    "card": "#15171C",
+    "card_hover": "#1A1D24",
+    "panel": "#253243",
+    "panel_light": "#2C3E50",
+    "primary": "#00FF66",
+    "primary_glow": "rgba(0, 255, 102, 0.2)",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_tertiary": "#64748B",
+    "border": "#2A2F3A",
+    "border_focus": "#475569",
+    "status": {
+      "online": "#00FF66",
+      "busy": "#F59E0B",
+      "offline": "#64748B",
+      "error": "#EF4444"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Chivo, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "hierarchy": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight text-white",
+      "h2": "text-2xl md:text-3xl font-semibold tracking-tight text-slate-200",
+      "h3": "text-xl font-medium tracking-wide text-slate-200",
+      "body": "text-base text-slate-300 leading-relaxed",
+      "small": "text-sm text-slate-400",
+      "label": "text-xs font-mono uppercase tracking-[0.2em] text-slate-500"
+    }
+  },
+  "layout": {
+    "spacing_scale": "Tailwind standard (p-4, p-6, p-8). Use generous padding in panels.",
+    "border_radius": "rounded-md or rounded-lg (sharp, structured, avoiding excessive roundness)",
+    "grid_system": "Control Room Grid (Dense, functional, bento-style). 3 columns on desktop for agent grid."
+  },
+  "components": {
+    "header": {
+      "description": "Top fixed command bar",
+      "styling": "Glassmorphism over dark slate (bg-[#0B0C10]/80 backdrop-blur-xl), 1px bottom border (#2A2F3A). Includes Brand Name, System Status (Luminous Green dot + pulsing glow), Date/Time (Mono font), Quick Command CTA button."
+    },
+    "agent_grid": {
+      "description": "Grid of 6 seeded agent cards",
+      "styling": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6. Cards use bg-[#15171C], border border-[#2A2F3A]. Hover state: slightly lighter bg, subtle green border glow.",
+      "content": "Avatar on left or top, Name (Chivo), Role (Mono label), Status pill, Current Task, Risk Level (colored text), Last Activity, 'Open Profile' button."
+    },
+    "agent_profile": {
+      "description": "Expanded full-page view triggered by clicking a card",
+      "styling": "Framer motion layoutId expansion. Full height panel with slate blue steel accents (#253243). Hero section with generated headshot.",
+      "content": "Two-column layout. Left: Large Hero Headshot, Name, Role, Status. Right: Bento grid of Personality, Skills, Operating Principles, Age/Gender/Dress Code, Automation settings, Memory logs."
+    },
+    "agent_creator": {
+      "description": "Form panel to generate new agents",
+      "styling": "Clean inputs with Shadcn UI, customized to use dark slate backgrounds and luminous green focus rings (focus:ring-[#00FF66])."
+    },
+    "council_chat": {
+      "description": "4-voice advisory panel (Architect, Skeptic, Pragmatist, Critic)",
+      "styling": "Split into 4 distinct vertical threads/columns or a unified chat with strongly color-coded tags per voice. bg-[#15171C] with slate dividers."
+    },
+    "headshot_generator": {
+      "description": "Panel for generating avatar",
+      "styling": "Image preview area with 'Regenerate' button (Primary CTA, glowing green border)."
+    }
+  },
+  "media": {
+    "agent_avatars": {
+      "adam_boss": "https://static.prod-images.emergentagent.com/jobs/335b4c73-05db-4253-9800-cdf80a7eb6ad/images/5be6bafde2710ced8810a2a4965cb491c85b9642be86c34ad6bacdf6adca6223.png",
+      "vera_designer": "https://static.prod-images.emergentagent.com/jobs/335b4c73-05db-4253-9800-cdf80a7eb6ad/images/c5d615aaca10307edf96651ae64088716187f4188f4a0901e186696d59d52464.png",
+      "bobby_tech": "https://static.prod-images.emergentagent.com/jobs/335b4c73-05db-4253-9800-cdf80a7eb6ad/images/34c635964af34e17464ae950de4cd2e31fda5bcd874de430b56f350cbec03546.png",
+      "dana_ops": "https://static.prod-images.emergentagent.com/jobs/335b4c73-05db-4253-9800-cdf80a7eb6ad/images/dad9a9777e1b9c7b3b2cb9ea9b4b86c8f09ed38ab9ef010cfa747a4c40a704b8.png",
+      "jane_sales": "https://static.prod-images.emergentagent.com/jobs/335b4c73-05db-4253-9800-cdf80a7eb6ad/images/e3e34775a349ea3069b4472505729174d060cf8e9fd01d278efbe8749e7088a0.png",
+      "mindcareai_wellbeing": "https://static.prod-images.emergentagent.com/jobs/335b4c73-05db-4253-9800-cdf80a7eb6ad/images/a9cd4b508eba2962befc06f6445dbe7afe951f6877d8c28eeecfa0a8d8bdf01e.png"
+    },
+    "instruction": "All avatars were generated using the same dramatic lighting, dark slate background, and corporate realism prompt to ensure they look like they come from the same company. Use these as standard profile pics."
+  },
+  "motion": {
+    "cards": "Subtle scale up on hover (scale-105 is too much, use slightly modified box-shadow and border color shift).",
+    "page_transitions": "Framer Motion layoutId for expanding a grid card into the full Agent Profile page smoothly.",
+    "status_indicators": "Infinite subtle pulse animation for 'online' luminous green dots."
+  },
+  "testing": {
+    "rules": "All interactive elements (buttons, links, form inputs, tabs, cards) MUST include a data-testid attribute using kebab-case role-based naming (e.g., 'agent-card-adam', 'open-profile-btn', 'council-chat-architect')."
+  },
+  "instructions_to_main_agent": [
+    "Use standard HTML/Tailwind for the main grid layout to ensure perfect bento execution, use Shadcn for standard form elements/modals.",
+    "Keep backgrounds matte (#0B0C10, #15171C) and NEVER use pitch black (#000000).",
+    "Install and use Phosphor icons or Lucide icons for high-end technical feel.",
+    "Install framer-motion for the card expansion animations.",
+    "Implement the 6 seeded agents exactly as described in the problem statement and media URLs.",
+    "Ensure 'slate blue steel' (#253243) is used for panel backgrounds, not borders.",
+    "Make sure the font pairing (Chivo + IBM Plex Sans) is loaded from Google Fonts in index.html or layout.tsx."
+  ]
+}
